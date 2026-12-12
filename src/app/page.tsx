@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { CourseRail } from "@/components/CourseRail";
 import { IdeStudio } from "@/components/IdeStudio";
+import { LandingView } from "@/components/LandingView";
 import { ProjectsTasksView } from "@/components/ProjectsTasksView";
 import { PythonVisualizer } from "@/components/PythonVisualizer";
 import { StudioHeader } from "@/components/StudioHeader";
@@ -16,6 +18,7 @@ export default function HomePage() {
     currentStdin,
     completedCount,
     totalTopics,
+    setHasStarted,
     setActiveTopicId,
     setMode,
     setAutoPause,
@@ -80,15 +83,41 @@ export default function HomePage() {
     [activeTopic.id, setTopicCode, setMode]
   );
 
+  const handleStartLearning = useCallback(
+    (targetMode: "ide" | "visualizer" | "projects" = "ide", topicId?: string) => {
+      if (topicId) {
+        handleSelectTopic(topicId);
+      }
+      if (targetMode === "projects") {
+        setSelectedProjectsDay(
+          activeTopic.thirtyDaysChapters[0] ?? activeTopic.day
+        );
+      }
+      setMode(targetMode);
+      setHasStarted(true);
+    },
+    [activeTopic, handleSelectTopic, setHasStarted, setMode]
+  );
+
+  if (!state.hasStarted) {
+    return (
+      <LandingView
+        activeTopicId={activeTopic.id}
+        completedTopics={state.completedTopics}
+        completedCount={completedCount}
+        totalTopics={totalTopics}
+        onStartLearning={handleStartLearning}
+      />
+    );
+  }
+
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#050505] text-[#ededed] overflow-hidden">
+    <div className="h-dvh w-full flex flex-col bg-well text-[#ededed] overflow-hidden">
       <StudioHeader
         activeTopic={activeTopic}
         mode={state.mode}
         autoPause={state.autoPause}
         completedTopics={state.completedTopics}
-        completedCount={completedCount}
-        totalTopics={totalTopics}
         onSelectTopic={handleSelectTopic}
         onChangeMode={(nextMode) => {
           if (nextMode === "projects") {
@@ -101,6 +130,15 @@ export default function HomePage() {
           setMode(nextMode);
         }}
         onToggleAutoPause={() => setAutoPause(!state.autoPause)}
+        onGoHome={() => setHasStarted(false)}
+      />
+
+      <CourseRail
+        activeTopicId={activeTopic.id}
+        completedTopics={state.completedTopics}
+        completedCount={completedCount}
+        totalTopics={totalTopics}
+        onSelectTopic={handleSelectTopic}
       />
 
       <main className="flex-1 min-h-0 flex flex-col overflow-hidden">

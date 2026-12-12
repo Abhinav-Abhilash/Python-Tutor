@@ -7,6 +7,7 @@ import type { StudioMode } from "@/types/studio";
 const STORAGE_KEY = "pyforge_studio_state_v1";
 
 export interface PersistedStudioState {
+  hasStarted: boolean;
   activeTopicId: string;
   mode: StudioMode;
   autoPause: boolean;
@@ -19,6 +20,7 @@ export interface PersistedStudioState {
 }
 
 const DEFAULT_STATE: PersistedStudioState = {
+  hasStarted: false,
   activeTopicId: ALL_TOPICS[0].id,
   mode: "ide",
   autoPause: true,
@@ -111,6 +113,10 @@ export function useStudioState() {
   const currentStdin =
     state.stdinDrafts[activeTopic.id] ?? activeTopic.defaultStdin;
 
+  const setHasStarted = useCallback((hasStarted: boolean) => {
+    updateStoredState((prev) => ({ ...prev, hasStarted }));
+  }, []);
+
   const setActiveTopicId = useCallback((topicId: string) => {
     updateStoredState((prev) => ({ ...prev, activeTopicId: topicId }));
   }, []);
@@ -201,6 +207,7 @@ export function useStudioState() {
     currentStdin,
     completedCount,
     totalTopics: ALL_TOPICS.length,
+    setHasStarted,
     setActiveTopicId,
     setMode,
     setAutoPause,

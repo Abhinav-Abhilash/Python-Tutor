@@ -19,7 +19,6 @@ import {
 import { MonacoCodeEditor } from "@/components/MonacoCodeEditor";
 import {
   CURRICULUM_DAYS,
-  YOUTUBE_COURSE_TITLE,
   YOUTUBE_COURSE_VIDEO_ID,
 } from "@/data/curriculum";
 import { runPythonCode } from "@/lib/pyodideClient";
@@ -324,16 +323,16 @@ export function IdeStudio({
   return (
     <div
       ref={containerRef}
-      className="flex-1 min-h-0 flex flex-col lg:flex-row bg-[#050505] overflow-hidden"
+      className="flex-1 min-h-0 flex flex-col lg:flex-row bg-well overflow-y-auto lg:overflow-hidden lg:p-2"
     >
       {/* Left Pane: Video + Syllabus */}
       <section
         style={{ "--left-pane-w": `${leftPct}%` } as React.CSSProperties}
-        className="w-full lg:w-[var(--left-pane-w)] shrink-0 flex flex-col min-h-0 border-b lg:border-b-0 border-[#222222] bg-[#050505]"
+        className="w-full lg:w-[var(--left-pane-w)] shrink-0 flex flex-col lg:min-h-0 bg-panel lg:rounded-xl overflow-hidden"
       >
         {/* YouTube Video Container */}
-        <div className="bg-[#0d0d0d] border-b border-[#222222] p-3 space-y-2.5 shrink-0">
-          <div className="relative w-full aspect-video rounded-md overflow-hidden border border-[#222222] bg-black shadow-lg">
+        <div className="bg-panel border-b border-line p-3 space-y-2.5 shrink-0">
+          <div className="relative w-full aspect-video rounded-md overflow-hidden border border-line bg-black shadow-lg">
             <div ref={playerMountRef} className="w-full h-full" />
           </div>
 
@@ -342,23 +341,20 @@ export function IdeStudio({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#FF1E56]/15 border border-[#FF1E56]/40 text-[#FF1E56]">
-                    DAY {activeTopic.day}
+                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-sun/15 border border-sun/40 text-sun">
+                    Day {activeTopic.day}
                   </span>
                   <span className="text-xs font-medium text-zinc-200 truncate">
                     {activeTopic.title}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 font-mono text-[11px] mt-1">
-                  <span className="text-[#FF1E56] font-semibold tabular-nums">
+                  <span className="text-sun font-semibold tabular-nums">
                     {formatSeconds(currentTimeSec)}
                   </span>
-                  <span className="text-zinc-600">→</span>
+                  <span className="text-zinc-500">/</span>
                   <span className="text-zinc-400 tabular-nums">
-                    Checkpoint @ {activeTopic.endLabel}
-                  </span>
-                  <span className="text-[10px] text-zinc-600 hidden sm:inline truncate">
-                    · {YOUTUBE_COURSE_TITLE}
+                    checkpoint at {activeTopic.endLabel}
                   </span>
                 </div>
               </div>
@@ -367,29 +363,29 @@ export function IdeStudio({
                 <button
                   type="button"
                   onClick={handleJumpToStart}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] text-[11px] font-mono text-zinc-300 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-well border border-line hover:border-sun text-[11px] font-mono text-zinc-300 transition-colors cursor-pointer"
                 >
-                  <SkipBack className="w-3 h-3 text-[#FF1E56]" />
-                  {activeTopic.startLabel}
+                  <SkipBack className="w-3 h-3 text-sun" />
+                  Restart topic
                 </button>
                 <button
                   type="button"
                   onClick={() => onTriggerCheckpoint(false)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FF1E56]/15 border border-[#FF1E56]/40 hover:bg-[#FF1E56] text-[11px] font-mono text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-sun/15 border border-sun/40 hover:bg-sun hover:text-well text-[11px] font-mono text-white transition-colors cursor-pointer"
                 >
                   <FolderKanban className="w-3 h-3" />
-                  Day Tasks
+                  Practice tasks
                 </button>
               </div>
             </div>
 
             {/* Segment Progress Strip */}
             <div
-              className="h-1 w-full bg-[#181818] rounded-full overflow-hidden"
+              className="h-1 w-full bg-line rounded-full overflow-hidden"
               title="Playback position within active topic window"
             >
               <div
-                className="h-full bg-[#FF1E56] transition-all duration-300"
+                className="h-full bg-sun transition-all duration-300"
                 style={{ width: `${chapterProgressPct}%` }}
               />
             </div>
@@ -397,9 +393,9 @@ export function IdeStudio({
         </div>
 
         {/* Scrollable Syllabus */}
-        <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
-          <div className="px-3 py-2 bg-[#0a0a0a] border-b border-[#222222] flex flex-wrap items-center justify-between gap-2 shrink-0">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+        <div className="h-80 lg:h-auto lg:flex-1 min-h-0 flex flex-col overflow-hidden">
+          <div className="px-4 py-2 bg-panel border-b border-line flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <span className="text-[11px]  text-zinc-400">
               Syllabus
             </span>
             <div className="flex items-center gap-1">
@@ -416,10 +412,10 @@ export function IdeStudio({
                   key={p.id}
                   type="button"
                   onClick={() => setPhaseFilter(p.id)}
-                  className={`px-2 py-0.5 rounded font-mono text-[10px] cursor-pointer transition-colors ${
+                  className={`px-2 py-0.5 rounded font-mono text-[11px] cursor-pointer transition-colors ${
                     phaseFilter === p.id
-                      ? "bg-[#FF1E56] text-white"
-                      : "bg-[#141414] text-zinc-400 hover:text-zinc-200"
+                      ? "bg-sun text-well"
+                      : "bg-raised text-zinc-400 hover:text-zinc-200"
                   }`}
                 >
                   {p.label}
@@ -428,48 +424,38 @@ export function IdeStudio({
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
+          <div className="flex-1 overflow-y-auto pb-3">
             {visibleDays.map((day) => (
-              <div
-                key={day.day}
-                className="rounded-md border border-[#222222] bg-[#0d0d0d] overflow-hidden"
-              >
-                <div className="px-3 py-2 bg-[#121212] border-b border-[#1e1e1e] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#050505] border border-[#262626] text-zinc-400 shrink-0">
-                      P{day.phase}
-                    </span>
-                    <span className="text-xs font-semibold text-zinc-200 truncate">
-                      {day.title}
-                    </span>
-                  </div>
-                  <span className="font-mono text-[10px] text-zinc-500 shrink-0">
-                    {day.timeRangeLabel}
-                  </span>
-                </div>
-                <div className="divide-y divide-[#181818]">
+              <div key={day.day}>
+                <h3 className="sticky top-0 z-10 bg-panel px-4 pt-3 pb-1.5 text-[13px] font-semibold text-white">
+                  {day.title}
+                </h3>
+                <ul>
                   {day.topics.map((topic) => {
                     const isActive = topic.id === activeTopic.id;
                     const isDone = Boolean(completedTopics[topic.id]);
                     return (
-                      <div
+                      <li
                         key={topic.id}
-                        className={`px-3 py-2 flex items-center gap-2.5 transition-colors ${
-                          isActive
-                            ? "bg-gradient-to-r from-[#FF1E56]/15 to-transparent border-l-2 border-l-[#FF1E56]"
-                            : "hover:bg-[#141414]"
+                        className={`mx-2 rounded-lg px-2 py-2 flex items-start gap-3 transition-colors ${
+                          isActive ? "bg-raised" : "hover:bg-raised/60"
                         }`}
                       >
                         <button
                           type="button"
                           onClick={() => onToggleTopicCompleted(topic.id)}
                           aria-label={`Mark ${topic.title} complete`}
-                          className="text-zinc-400 hover:text-[#FF1E56] shrink-0 cursor-pointer"
+                          aria-pressed={isDone}
+                          className="mt-0.5 shrink-0 cursor-pointer"
                         >
                           {isDone ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                            <CheckCircle2 className="w-4 h-4 text-leaf" />
                           ) : (
-                            <Circle className="w-4 h-4 text-zinc-600" />
+                            <Circle
+                              className={`w-4 h-4 hover:text-sun ${
+                                isActive ? "text-sun" : "text-zinc-600"
+                              }`}
+                            />
                           )}
                         </button>
 
@@ -478,33 +464,29 @@ export function IdeStudio({
                           onClick={() => onSelectTopic(topic.id)}
                           className="flex-1 text-left min-w-0 cursor-pointer"
                         >
-                          <div className="flex items-center justify-between gap-2">
+                          <span className="flex items-baseline justify-between gap-3">
                             <span
-                              className={`text-xs font-medium truncate ${
+                              className={`text-[13px] font-medium ${
                                 isActive ? "text-white" : "text-zinc-300"
                               }`}
                             >
                               {topic.title}
                             </span>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              {topic.runMode === "vscode" && (
-                                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/40 text-sky-300">
-                                  VS Code
-                                </span>
-                              )}
-                              <span className="font-mono text-[10px] text-zinc-500 tabular-nums">
-                                {topic.startLabel}–{topic.endLabel}
-                              </span>
-                            </div>
-                          </div>
-                          <p className="text-[11px] text-zinc-500 truncate mt-0.5">
+                            <span className="shrink-0 text-[11px] text-zinc-500 tabular-nums">
+                              {topic.startLabel}
+                            </span>
+                          </span>
+                          <span className="block text-xs text-zinc-500 mt-0.5">
                             {topic.subtitle}
-                          </p>
+                            {topic.runMode === "vscode" && (
+                              <span className="ml-2 text-sky">Runs in VS Code</span>
+                            )}
+                          </span>
                         </button>
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </div>
             ))}
           </div>
@@ -519,19 +501,19 @@ export function IdeStudio({
           draggingRef.current = true;
           document.body.style.cursor = "col-resize";
         }}
-        className="hidden lg:flex w-1.5 bg-[#0d0d0d] hover:bg-[#FF1E56]/70 border-x border-[#222222] cursor-col-resize items-center justify-center transition-colors shrink-0"
+        className="hidden lg:flex w-2 group cursor-col-resize items-center justify-center transition-colors shrink-0"
         title="Drag to resize panes"
       >
-        <div className="w-0.5 h-8 rounded-full bg-zinc-700" />
+        <div className="w-1 h-10 rounded-full bg-line group-hover:bg-sun" />
       </div>
 
       {/* Right Pane: Monaco IDE + Stdin + Pyodide Console */}
-      <section className="flex-1 min-w-0 min-h-0 flex flex-col bg-[#050505]">
+      <section className="shrink-0 lg:shrink lg:flex-1 h-[640px] lg:h-auto min-w-0 min-h-0 flex flex-col bg-panel lg:rounded-xl overflow-hidden">
         {/* Editor File Tab & Action Bar */}
-        <div className="px-3 py-2 bg-[#0d0d0d] border-b border-[#222222] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-3 py-2 bg-panel border-b border-line flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#050505] border border-[#222222] font-mono text-[11px] text-zinc-300">
-              <FileCode2 className="w-3.5 h-3.5 text-[#FF1E56]" />
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-well border border-line font-mono text-[11px] text-zinc-300">
+              <FileCode2 className="w-3.5 h-3.5 text-sun" />
               <span>{activeTopic.id}.py</span>
             </div>
 
@@ -540,7 +522,7 @@ export function IdeStudio({
                 type="button"
                 onClick={handleRunCode}
                 disabled={isRunning}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#FF1E56] hover:bg-[#ff3568] disabled:opacity-60 text-white text-xs font-medium shadow-[0_0_12px_rgba(255,30,86,0.25)] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-sun hover:bg-sun-soft disabled:opacity-60 text-well text-xs font-medium transition-all cursor-pointer"
               >
                 {isRunning ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -550,11 +532,11 @@ export function IdeStudio({
                 <span>
                   {isRunning
                     ? pyStatus === "loading"
-                      ? "Loading Pyodide..."
+                      ? "Loading Python..."
                       : "Running..."
-                    : "Run Code"}
+                    : "Run code"}
                 </span>
-                <kbd className="hidden xl:inline ml-1 px-1 py-0.2 rounded bg-black/25 font-mono text-[9px] text-white/80">
+                <kbd className="hidden xl:inline ml-1 px-1 py-0.2 rounded bg-black/25 font-mono text-[11px] text-white/80">
                   Ctrl+↵
                 </kbd>
               </button>
@@ -563,19 +545,19 @@ export function IdeStudio({
             <button
               type="button"
               onClick={onResetCode}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#050505] border border-[#222222] hover:border-zinc-500 text-zinc-300 text-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-well border border-line hover:border-zinc-500 text-zinc-300 text-xs transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Reset Starter
+              Reset code
             </button>
 
             <button
               type="button"
               onClick={onVisualizeCode}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] text-zinc-200 text-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-well border border-line hover:border-sun text-zinc-200 text-xs transition-colors cursor-pointer"
             >
-              <Eye className="w-3.5 h-3.5 text-[#FF1E56]" />
-              Visualize This Code
+              <Eye className="w-3.5 h-3.5 text-sun" />
+              Visualize
             </button>
           </div>
 
@@ -583,40 +565,40 @@ export function IdeStudio({
             <span
               className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded border ${
                 activeTopic.runMode === "vscode"
-                  ? "border-sky-500/40 bg-sky-500/10 text-sky-300"
+                  ? "border-sky/40 bg-sky/10 text-sky"
                   : pyStatus === "ready"
-                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                    : "border-[#222222] bg-[#050505] text-zinc-400"
+                    ? "border-leaf/40 bg-leaf/10 text-leaf"
+                    : "border-line bg-well text-zinc-400"
               }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   activeTopic.runMode === "vscode"
-                    ? "bg-sky-400"
+                    ? "bg-sky"
                     : pyStatus === "ready"
-                      ? "bg-emerald-400"
+                      ? "bg-leaf"
                       : pyStatus === "loading"
                         ? "bg-amber-400 animate-pulse"
                         : "bg-zinc-600"
                 }`}
               />
               {activeTopic.runMode === "vscode"
-                ? "VS Code Native"
+                ? "Runs in VS Code"
                 : pyStatus === "ready"
-                  ? "Pyodide Ready"
+                  ? "Python ready"
                   : pyStatus === "loading"
-                    ? "Pyodide Loading"
-                    : "Pyodide Lazy"}
+                    ? "Loading Python"
+                    : "Python loads on first run"}
             </span>
           </div>
         </div>
 
         {/* VS Code Banner for GUI/Server Topics */}
         {activeTopic.runMode === "vscode" && (
-          <div className="mx-3 mt-3 rounded-md border border-[#FF1E56]/40 bg-[#111111] p-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="mx-3 mt-3 rounded-md border border-sun/40 bg-raised p-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div className="space-y-0.5 min-w-0 flex-1">
               <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                <Terminal className="w-3.5 h-3.5 text-[#FF1E56]" />
+                <Terminal className="w-3.5 h-3.5 text-sun" />
                 Desktop / Local Runtime Required (VS Code Mode)
               </div>
               <p className="text-xs text-zinc-400">
@@ -628,10 +610,10 @@ export function IdeStudio({
               <button
                 type="button"
                 onClick={handleCopyVscodeCode}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#050505] border border-[#222222] hover:border-zinc-500 text-xs font-mono text-zinc-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-well border border-line hover:border-zinc-500 text-xs font-mono text-zinc-200 cursor-pointer"
               >
                 {copiedVscode ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-leaf" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
@@ -639,7 +621,7 @@ export function IdeStudio({
               </button>
               <a
                 href={vscodeUri}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#FF1E56] hover:bg-[#ff3568] text-xs font-medium text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-sun hover:bg-sun-soft text-xs font-medium text-well transition-colors"
               >
                 Open in VS Code
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -649,7 +631,7 @@ export function IdeStudio({
         )}
 
         {/* Monaco Code Editor */}
-        <div className="flex-1 min-h-[220px] border-b border-[#222222]">
+        <div className="flex-1 min-h-[220px] border-b border-line">
           <MonacoCodeEditor
             value={code}
             onChange={onChangeCode}
@@ -657,38 +639,38 @@ export function IdeStudio({
           />
         </div>
 
-        {/* Stdin & Console Output Panel */}
-        <div className="h-52 shrink-0 grid grid-cols-1 md:grid-cols-12 bg-[#0d0d0d]">
+        {/* Stdin & Output Panel */}
+        <div className="h-52 shrink-0 grid grid-cols-1 md:grid-cols-12 bg-panel">
           {/* Stdin */}
-          <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#222222] flex flex-col min-h-0">
-            <div className="px-3 py-1.5 border-b border-[#222222] bg-[#111111] flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                Stdin (1 line / input())
+          <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-line flex flex-col min-h-0">
+            <div className="px-3 py-1.5 border-b border-line bg-raised flex items-center justify-between">
+              <span className="text-[11px]  text-zinc-400">
+                Input (one line per input())
               </span>
             </div>
             <textarea
               aria-label="Standard Input"
               value={stdin}
               onChange={(e) => onChangeStdin(e.target.value)}
-              placeholder={"Enter input() lines here...\ne.g.\nMaya\n22"}
+              placeholder={"Maya\n22"}
               spellCheck={false}
-              className="flex-1 w-full bg-[#050505] text-zinc-200 font-mono text-xs p-3 resize-none focus:outline-none"
+              className="flex-1 w-full bg-well text-zinc-200 font-mono text-xs p-3 resize-none focus:outline-none"
             />
           </div>
 
-          {/* Console Output */}
+          {/* Output */}
           <div className="md:col-span-8 flex flex-col min-h-0">
-            <div className="px-3 py-1.5 border-b border-[#222222] bg-[#111111] flex items-center justify-between">
+            <div className="px-3 py-1.5 border-b border-line bg-raised flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                  Console Output
+                <span className="text-[11px]  text-zinc-400">
+                  Output
                 </span>
                 {runDurationMs !== null && (
                   <span
-                    className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${
+                    className={`font-mono text-[11px] px-1.5 py-0.2 rounded ${
                       stderr
-                        ? "bg-[#FF1E56]/15 text-[#FF1E56]"
-                        : "bg-emerald-500/15 text-emerald-300"
+                        ? "bg-sun/15 text-sun"
+                        : "bg-leaf/15 text-leaf"
                     }`}
                   >
                     {stderr ? "ERROR" : "EXIT 0"} · {runDurationMs}ms
@@ -702,20 +684,20 @@ export function IdeStudio({
                   setStderr("");
                   setRunDurationMs(null);
                 }}
-                className="font-mono text-[10px] text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                className="font-mono text-[11px] text-zinc-500 hover:text-zinc-200 cursor-pointer"
               >
                 Clear
               </button>
             </div>
             <div
               data-testid="ide-console-output"
-              className="flex-1 overflow-y-auto bg-[#050505] p-3 font-mono text-xs whitespace-pre-wrap leading-relaxed"
+              className="flex-1 overflow-y-auto bg-well p-3 font-mono text-xs whitespace-pre-wrap leading-relaxed"
             >
               {stdout && <div className="text-zinc-100">{stdout}</div>}
-              {stderr && <div className="text-[#FF1E56] mt-1">{stderr}</div>}
+              {stderr && <div className="text-sun mt-1">{stderr}</div>}
               {!stdout && !stderr && (
                 <span className="text-zinc-600">
-                  Press Run Code (or Ctrl+Enter) to execute Python in Pyodide.
+                  Run your code to see its output here. Ctrl+Enter also works.
                 </span>
               )}
             </div>

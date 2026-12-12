@@ -221,19 +221,19 @@ export function PythonVisualizer({
     ALL_TOPICS.find((t) => t.id === selectedTopicId) ?? activeTopic;
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col bg-[#050505] overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-well overflow-hidden">
       {/* Visualizer Control Bar */}
-      <div className="px-4 py-2.5 bg-[#111111] border-b border-[#222222] flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="px-4 py-2.5 bg-raised border-b border-line flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex flex-wrap items-center gap-2.5">
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+            <span className="text-[11px]  text-zinc-500">
               Snippet
             </span>
             <select
               aria-label="Visualizer Topic Snippet Selector"
               value={selectedTopicId}
               onChange={(e) => handleSelectPreset(e.target.value)}
-              className="bg-[#050505] border border-[#222222] hover:border-[#333333] focus:border-[#FF1E56] focus:outline-none rounded px-2.5 py-1.5 text-xs font-mono text-zinc-100 max-w-[290px] truncate cursor-pointer"
+              className="bg-well border border-line hover:border-line-strong focus:border-sun focus:outline-none rounded px-2.5 py-1.5 text-xs font-mono text-zinc-100 max-w-[290px] truncate cursor-pointer"
             >
               {ALL_TOPICS.map((topic) => (
                 <option key={topic.id} value={topic.id}>
@@ -246,10 +246,10 @@ export function PythonVisualizer({
           <button
             type="button"
             onClick={handleLoadIdeCode}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] text-xs text-zinc-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-well border border-line hover:border-sun text-xs text-zinc-200 transition-colors cursor-pointer"
           >
-            <ArrowDownToLine className="w-3.5 h-3.5 text-[#FF1E56]" />
-            Load My Current IDE Code
+            <ArrowDownToLine className="w-3.5 h-3.5 text-sun" />
+            Use my code
           </button>
 
           {engine === "native" && (
@@ -257,20 +257,20 @@ export function PythonVisualizer({
               type="button"
               onClick={() => void runTrace(code)}
               disabled={tracing}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#FF1E56] hover:bg-[#ff3568] disabled:opacity-60 text-white text-xs font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-sun hover:bg-sun-soft disabled:opacity-60 text-well text-xs font-medium transition-colors cursor-pointer"
             >
               {tracing ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : (
                 <Sparkles className="w-3.5 h-3.5" />
               )}
-              {tracing ? "Tracing..." : "Trace Execution"}
+              {tracing ? "Tracing..." : "Trace code"}
             </button>
           )}
         </div>
 
         {/* Engine Switcher */}
-        <div className="flex items-center bg-[#050505] border border-[#222222] rounded-md p-0.5">
+        <div className="flex items-center bg-well border border-line rounded-md p-0.5">
           <button
             type="button"
             onClick={() => {
@@ -281,29 +281,29 @@ export function PythonVisualizer({
             }}
             className={`px-3 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
               engine === "native"
-                ? "bg-[#FF1E56] text-white"
+                ? "bg-sun text-well"
                 : "text-zinc-400 hover:text-zinc-100"
             }`}
           >
-            Native Dark Tracer
+            Built-in tracer
           </button>
           <button
             type="button"
             onClick={() => setEngine("pythontutor")}
             className={`px-3 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
               engine === "pythontutor"
-                ? "bg-[#FF1E56] text-white"
+                ? "bg-sun text-well"
                 : "text-zinc-400 hover:text-zinc-100"
             }`}
           >
-            Official Python Tutor Embed
+            Python Tutor
           </button>
         </div>
       </div>
 
       {/* Mode B1: Official Python Tutor Embed */}
       {engine === "pythontutor" ? (
-        <div className="flex-1 min-h-0 flex flex-col bg-[#050505] p-3 gap-2">
+        <div className="flex-1 min-h-0 flex flex-col bg-well p-3 gap-2">
           <div className="flex items-center justify-between px-1">
             <span className="font-mono text-[11px] text-zinc-400">
               Embedded from pythontutor.com (Python 3) — {selectedPresetTopic.visualizerPreset.title}
@@ -312,13 +312,13 @@ export function PythonVisualizer({
               href={pythonTutorUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[11px] text-[#FF1E56] hover:underline"
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-sun hover:underline"
             >
               Open in New Tab
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
-          <div className="flex-1 min-h-0 rounded-md overflow-hidden border border-[#222222] bg-white">
+          <div className="flex-1 min-h-0 rounded-md overflow-hidden border border-line bg-white">
             <iframe
               title="Official Python Tutor Embed"
               src={pythonTutorUrl}
@@ -329,10 +329,10 @@ export function PythonVisualizer({
         </div>
       ) : (
         /* Mode B2: Native Dark Tracer */
-        <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
           {/* Left Pane: Code + Execution Line Highlighting + Step Scrubber */}
-          <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#222222] flex flex-col min-h-0 bg-[#050505]">
-            <div className="px-3 py-2 bg-[#111111] border-b border-[#222222] flex items-center justify-between gap-2 shrink-0">
+          <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-line flex flex-col min-h-[460px] lg:min-h-0 bg-well">
+            <div className="px-3 py-2 bg-raised border-b border-line flex items-center justify-between gap-2 shrink-0">
               <div className="min-w-0">
                 <div className="text-xs font-medium text-white truncate">
                   {selectedPresetTopic.visualizerPreset.title}
@@ -344,18 +344,18 @@ export function PythonVisualizer({
               <button
                 type="button"
                 onClick={() => setIsEditing((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] text-[11px] font-mono text-zinc-200 shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-well border border-line hover:border-sun text-[11px] font-mono text-zinc-200 shrink-0 cursor-pointer"
               >
-                <Code2 className="w-3.5 h-3.5 text-[#FF1E56]" />
+                <Code2 className="w-3.5 h-3.5 text-sun" />
                 {isEditing ? "Step View" : "Edit Code"}
               </button>
             </div>
 
             {/* Code View or Editor */}
-            <div className="px-3 py-1.5 bg-[#0b0b0b] border-b border-[#1c1c1c] flex items-center justify-between font-mono text-[10px] text-zinc-500 shrink-0">
+            <div className="px-3 py-1.5 bg-panel border-b border-line flex items-center justify-between font-mono text-[11px] text-zinc-500 shrink-0">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-1">
-                  <span className="text-[#FF1E56]">▶</span> next line
+                  <span className="text-sun">▶</span> next line
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <span className="text-zinc-500">↳</span> just executed
@@ -387,7 +387,7 @@ export function PythonVisualizer({
                         data-line-active={isCurrent ? "true" : "false"}
                         className={`flex items-start px-3 transition-colors ${
                           isCurrent
-                            ? "bg-[#FF1E56]/20 border-l-2 border-l-[#FF1E56]"
+                            ? "bg-sun/20 border-l-2 border-l-sun"
                             : isPrev
                               ? "bg-zinc-900/80 border-l-2 border-l-zinc-500"
                               : "border-l-2 border-l-transparent"
@@ -395,7 +395,7 @@ export function PythonVisualizer({
                       >
                         <span className="w-5 shrink-0 select-none text-center text-xs leading-6">
                           {isCurrent ? (
-                            <span className="text-[#FF1E56]">▶</span>
+                            <span className="text-sun">▶</span>
                           ) : isPrev ? (
                             <span className="text-zinc-500">↳</span>
                           ) : (
@@ -416,7 +416,7 @@ export function PythonVisualizer({
             </div>
 
             {/* Step Scrubber Controls */}
-            <div className="p-3 bg-[#111111] border-t border-[#222222] space-y-2.5 shrink-0">
+            <div className="p-3 bg-raised border-t border-line space-y-2.5 shrink-0">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1">
                   <button
@@ -427,7 +427,7 @@ export function PythonVisualizer({
                     }}
                     disabled={totalSteps === 0 || stepIdx === 0}
                     aria-label="First step"
-                    className="p-1.5 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] disabled:opacity-40 text-zinc-200 cursor-pointer"
+                    className="p-1.5 rounded bg-well border border-line hover:border-sun disabled:opacity-40 text-zinc-200 cursor-pointer"
                   >
                     <ChevronsLeft className="w-3.5 h-3.5" />
                   </button>
@@ -439,7 +439,7 @@ export function PythonVisualizer({
                     }}
                     disabled={totalSteps === 0 || stepIdx === 0}
                     aria-label="Previous step"
-                    className="p-1.5 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] disabled:opacity-40 text-zinc-200 cursor-pointer"
+                    className="p-1.5 rounded bg-well border border-line hover:border-sun disabled:opacity-40 text-zinc-200 cursor-pointer"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
@@ -448,7 +448,7 @@ export function PythonVisualizer({
                     onClick={() => setIsPlaying((p) => !p)}
                     disabled={totalSteps === 0}
                     aria-label={isPlaying ? "Pause playback" : "Play steps"}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#FF1E56] hover:bg-[#ff3568] disabled:opacity-40 text-white text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-sun hover:bg-sun-soft disabled:opacity-40 text-well text-xs font-medium cursor-pointer"
                   >
                     {isPlaying ? (
                       <Pause className="w-3.5 h-3.5" />
@@ -465,7 +465,7 @@ export function PythonVisualizer({
                     }}
                     disabled={totalSteps === 0 || stepIdx >= totalSteps - 1}
                     aria-label="Next step"
-                    className="p-1.5 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] disabled:opacity-40 text-zinc-200 cursor-pointer"
+                    className="p-1.5 rounded bg-well border border-line hover:border-sun disabled:opacity-40 text-zinc-200 cursor-pointer"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -477,7 +477,7 @@ export function PythonVisualizer({
                     }}
                     disabled={totalSteps === 0 || stepIdx >= totalSteps - 1}
                     aria-label="Last step"
-                    className="p-1.5 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] disabled:opacity-40 text-zinc-200 cursor-pointer"
+                    className="p-1.5 rounded bg-well border border-line hover:border-sun disabled:opacity-40 text-zinc-200 cursor-pointer"
                   >
                     <ChevronsRight className="w-3.5 h-3.5" />
                   </button>
@@ -485,7 +485,7 @@ export function PythonVisualizer({
 
                 <div className="flex items-center gap-2 font-mono text-xs">
                   {currentStep && (
-                    <span className="px-1.5 py-0.5 rounded bg-[#050505] border border-[#222222] text-[#FF1E56] text-[10px] uppercase">
+                    <span className="px-1.5 py-0.5 rounded bg-well border border-line text-sun text-[11px] uppercase">
                       {currentStep.event} · L{currentStep.line}
                     </span>
                   )}
@@ -506,7 +506,7 @@ export function PythonVisualizer({
                   setIsPlaying(false);
                   setStepIdx(Number(e.target.value));
                 }}
-                className="w-full accent-[#FF1E56] cursor-pointer"
+                className="w-full accent-sun cursor-pointer"
               />
 
               {traceResult?.truncated && (
@@ -518,7 +518,7 @@ export function PythonVisualizer({
           </div>
 
           {/* Right Pane: Frames + Heap Objects + SVG Arrows + Stdout */}
-          <div className="lg:col-span-7 flex flex-col min-h-0 bg-[#050505]">
+          <div className="lg:col-span-7 flex flex-col min-h-[520px] lg:min-h-0 bg-well">
             {/* Frames + Heap SVG Canvas */}
             <div
               ref={canvasRef}
@@ -539,7 +539,7 @@ export function PythonVisualizer({
                     refY="3.5"
                     orient="auto"
                   >
-                    <polygon points="0 0, 7 3.5, 0 7" fill="#FF1E56" />
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#ffd43b" />
                   </marker>
                   <marker
                     id="pyforge-arrow-head-nested"
@@ -549,7 +549,7 @@ export function PythonVisualizer({
                     refY="3.5"
                     orient="auto"
                   >
-                    <polygon points="0 0, 7 3.5, 0 7" fill="#fb7185" />
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#6ea8fe" />
                   </marker>
                 </defs>
                 {arrows.map((arrow) => (
@@ -557,7 +557,7 @@ export function PythonVisualizer({
                     key={arrow.key}
                     d={arrow.d}
                     fill="none"
-                    stroke={arrow.isNested ? "#fb7185" : "#FF1E56"}
+                    stroke={arrow.isNested ? "#6ea8fe" : "#ffd43b"}
                     strokeWidth={arrow.isNested ? 1.5 : 2}
                     strokeDasharray={arrow.isNested ? "4 3" : undefined}
                     markerEnd={
@@ -571,20 +571,20 @@ export function PythonVisualizer({
 
               {tracing ? (
                 <div className="h-full flex items-center justify-center gap-2 font-mono text-xs text-zinc-400">
-                  <Loader2 className="w-4 h-4 animate-spin text-[#FF1E56]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-sun" />
                   Loading Pyodide & tracing execution frames...
                 </div>
               ) : !currentStep ? (
                 <div className="h-full flex items-center justify-center font-mono text-xs text-zinc-500">
                   {traceResult?.error
                     ? `Trace Error: ${traceResult.error}`
-                    : "Click Trace Execution to visualize memory frames and heap references."}
+                    : "Press Trace code to watch variables and objects change, step by step."}
                 </div>
               ) : (
                 <div className="relative z-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
                   {/* Stack Frames Column */}
                   <div className="space-y-4">
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                    <div className="text-[11px]  text-zinc-400">
                       Frames (Stack)
                     </div>
                     {currentStep.frames.map((frame, fIdx) => {
@@ -592,21 +592,21 @@ export function PythonVisualizer({
                       return (
                         <div
                           key={`${frame.name}-${fIdx}`}
-                          className={`rounded-md border bg-[#111111]/95 backdrop-blur-sm overflow-hidden shadow-lg ${
+                          className={`rounded-md border bg-raised/95 backdrop-blur-sm overflow-hidden shadow-lg ${
                             isTopFrame
-                              ? "border-[#FF1E56]/50"
-                              : "border-[#222222]"
+                              ? "border-sun/50"
+                              : "border-line"
                           }`}
                         >
-                          <div className="px-3 py-1.5 bg-[#0b0b0b] border-b border-[#222222] flex items-center justify-between">
+                          <div className="px-3 py-1.5 bg-panel border-b border-line flex items-center justify-between">
                             <span className="font-mono text-xs font-semibold text-white">
                               {frame.name}
                             </span>
-                            <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#FF1E56]/15 text-[#FF1E56]">
+                            <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-sun/15 text-sun">
                               line {frame.line}
                             </span>
                           </div>
-                        <div className="divide-y divide-[#1a1a1a]">
+                        <div className="divide-y divide-line">
                           {frame.locals.length === 0 ? (
                             <div className="px-3 py-2 font-mono text-[11px] text-zinc-600">
                               (no variables yet)
@@ -622,17 +622,17 @@ export function PythonVisualizer({
                                 </span>
                                 {v.refId ? (
                                   <div className="flex items-center gap-2 shrink-0">
-                                    <span className="text-[10px] text-zinc-500">
+                                    <span className="text-[11px] text-zinc-500">
                                       {v.type}
                                     </span>
                                     <span
                                       data-ref-source={v.refId}
-                                      className="w-2.5 h-2.5 rounded-full bg-[#FF1E56] ring-2 ring-[#FF1E56]/30 inline-block"
+                                      className="w-2.5 h-2.5 rounded-full bg-sun ring-2 ring-sun/30 inline-block"
                                       title={`References ${v.refId}`}
                                     />
                                   </div>
                                 ) : (
-                                  <span className="text-emerald-300 truncate max-w-[180px]">
+                                  <span className="text-leaf truncate max-w-[180px]">
                                     {v.value}
                                   </span>
                                 )}
@@ -647,11 +647,11 @@ export function PythonVisualizer({
 
                   {/* Heap Objects Column */}
                   <div className="space-y-4">
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                    <div className="text-[11px]  text-zinc-400">
                       Objects (Heap)
                     </div>
                     {Object.keys(currentStep.heap).length === 0 ? (
-                      <div className="rounded-md border border-dashed border-[#222222] bg-[#111111]/40 p-4 font-mono text-[11px] text-zinc-600">
+                      <div className="rounded-md border border-dashed border-line bg-raised/40 p-4 font-mono text-[11px] text-zinc-600">
                         No heap objects allocated at this step (primitives live inline in frames).
                       </div>
                     ) : (
@@ -659,26 +659,26 @@ export function PythonVisualizer({
                         <div
                           key={obj.id}
                           data-heap-target={obj.id}
-                          className="rounded-md border border-[#262626] bg-[#111111]/95 backdrop-blur-sm overflow-hidden shadow-lg"
+                          className="rounded-md border border-line bg-raised/95 backdrop-blur-sm overflow-hidden shadow-lg"
                         >
-                          <div className="px-3 py-1.5 bg-[#0b0b0b] border-b border-[#222222] flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-[#FF1E56]">
+                          <div className="px-3 py-1.5 bg-panel border-b border-line flex items-center justify-between gap-2">
+                            <span className="font-mono text-xs font-semibold text-sun">
                               {obj.label}
                             </span>
-                            <span className="font-mono text-[10px] text-zinc-500">
+                            <span className="font-mono text-[11px] text-zinc-500">
                               {obj.id}
                             </span>
                           </div>
 
                           {obj.items && obj.items.length > 0 ? (
-                            <div className="divide-y divide-[#1a1a1a]">
+                            <div className="divide-y divide-line">
                               {obj.items.map((item, idx) => (
                                 <div
                                   key={idx}
                                   className="px-3 py-1.5 flex items-center justify-between gap-3 font-mono text-xs"
                                 >
                                   {item.key !== undefined ? (
-                                    <span className="px-1.5 py-0.5 rounded bg-[#050505] border border-[#222222] text-zinc-400 text-[11px]">
+                                    <span className="px-1.5 py-0.5 rounded bg-well border border-line text-zinc-400 text-[11px]">
                                       {item.key}
                                     </span>
                                   ) : (
@@ -695,7 +695,7 @@ export function PythonVisualizer({
                                       <span
                                         data-ref-source={item.refId}
                                         data-ref-nested="true"
-                                        className="w-2 h-2 rounded-full bg-rose-400 inline-block"
+                                        className="w-2 h-2 rounded-full bg-sky inline-block"
                                       />
                                     </div>
                                   ) : (
@@ -720,21 +720,21 @@ export function PythonVisualizer({
             </div>
 
             {/* Synchronized Stdout Panel */}
-            <div className="h-36 shrink-0 border-t border-[#222222] bg-[#111111] flex flex-col">
-              <div className="px-3 py-1.5 bg-[#0b0b0b] border-b border-[#222222] flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
-                  Program Output (Synchronized to Step {totalSteps > 0 ? stepIdx + 1 : 0})
+            <div className="h-36 shrink-0 border-t border-line bg-raised flex flex-col">
+              <div className="px-3 py-1.5 bg-panel border-b border-line flex items-center justify-between">
+                <span className="text-[11px]  text-zinc-400">
+                  Output up to step {totalSteps > 0 ? stepIdx + 1 : 0}
                 </span>
               </div>
               <div
                 data-testid="visualizer-stdout"
-                className="flex-1 overflow-y-auto bg-[#050505] p-3 font-mono text-xs whitespace-pre-wrap"
+                className="flex-1 overflow-y-auto bg-well p-3 font-mono text-xs whitespace-pre-wrap"
               >
                 {currentStep?.stdout && (
                   <div className="text-zinc-100">{currentStep.stdout}</div>
                 )}
                 {(currentStep?.exceptionMessage || traceResult?.error) && (
-                  <div className="text-[#FF1E56] mt-1">
+                  <div className="text-sun mt-1">
                     {currentStep?.exceptionMessage || traceResult?.error}
                   </div>
                 )}

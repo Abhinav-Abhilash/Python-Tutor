@@ -87,7 +87,7 @@ function DifficultyPips({ difficulty }: { difficulty: string }) {
   const level = Number.parseInt(difficulty.split("/")[0] || "1", 10) || 1;
   return (
     <span
-      className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-400"
+      className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-400"
       title={`Difficulty ${difficulty}`}
     >
       <span className="inline-flex items-center gap-0.5">
@@ -95,7 +95,7 @@ function DifficultyPips({ difficulty }: { difficulty: string }) {
           <span
             key={pip}
             className={`w-1.5 h-2 rounded-[1px] ${
-              pip <= level ? "bg-[#FF1E56]" : "bg-[#262626]"
+              pip <= level ? "bg-sun" : "bg-line"
             }`}
           />
         ))}
@@ -300,7 +300,7 @@ export function ProjectsTasksView({
             <button
               type="button"
               onClick={() => setSelectedPpId(targetId)}
-              className="text-[#FF1E56] underline underline-offset-2 hover:text-[#ff4f7d] font-medium cursor-pointer"
+              className="text-sun underline underline-offset-2 hover:text-sun-soft font-medium cursor-pointer"
             >
               {children}
             </button>
@@ -323,15 +323,15 @@ export function ProjectsTasksView({
           );
         }
         return (
-          <div className="my-3 rounded-md border border-[#222222] bg-[#0a0a0a] overflow-hidden">
-            <div className="px-3 py-1.5 bg-[#161616] border-b border-[#222222] flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+          <div className="my-3 rounded-md border border-line bg-panel overflow-hidden">
+            <div className="px-3 py-1.5 bg-raised border-b border-line flex items-center justify-between">
+              <span className="text-[11px]  text-zinc-500">
                 python
               </span>
               <button
                 type="button"
                 onClick={() => onSendCodeToIde(rawCode)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FF1E56]/15 border border-[#FF1E56]/40 hover:bg-[#FF1E56] text-[#FF1E56] hover:text-white font-mono text-[10px] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sun/15 border border-sun/40 hover:bg-sun text-sun hover:text-well font-mono text-[11px] transition-colors cursor-pointer"
               >
                 <Play className="w-2.5 h-2.5" />
                 Try in IDE
@@ -350,12 +350,12 @@ export function ProjectsTasksView({
   );
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col bg-[#050505] overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col bg-well overflow-hidden">
       {/* Checkpoint Triggered Banner (when Auto-Pause brings user here) */}
       {checkpointBanner && (
-        <div className="px-4 py-2 bg-[#FF1E56]/15 border-b border-[#FF1E56]/40 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-2 bg-sun/15 border-b border-sun/40 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#FF1E56] text-white text-[10px]">
+            <span className=" px-1.5 py-0.5 rounded bg-sun text-well text-[11px]">
               Checkpoint @ {checkpointBanner.endLabel}
             </span>
             <span className="text-zinc-100 font-medium">
@@ -366,9 +366,9 @@ export function ProjectsTasksView({
             <button
               type="button"
               onClick={onBackToIde}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#050505] border border-[#222222] hover:border-[#FF1E56] text-xs font-mono text-zinc-100 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-well border border-line hover:border-sun text-xs font-mono text-zinc-100 cursor-pointer"
             >
-              <ArrowLeft className="w-3 h-3 text-[#FF1E56]" />
+              <ArrowLeft className="w-3 h-3 text-sun" />
               Back to IDE Studio
             </button>
             <button
@@ -384,19 +384,19 @@ export function ProjectsTasksView({
       )}
 
       {/* Projects / Tasks Sub-Navigation Bar */}
-      <div className="px-4 py-2.5 bg-[#111111] border-b border-[#222222] flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="px-4 py-2.5 bg-raised border-b border-line flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setSection("30days")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded text-xs font-medium border transition-colors cursor-pointer ${
               section === "30days"
-                ? "bg-[#FF1E56] border-[#FF1E56] text-white"
-                : "bg-[#050505] border-[#222222] text-zinc-300 hover:border-zinc-500"
+                ? "bg-sun border-sun text-well"
+                : "bg-well border-line text-zinc-300 hover:border-zinc-500"
             }`}
           >
             <FolderGit2 className="w-3.5 h-3.5" />
-            Daily Repo Tasks (Day 1 – Day 30)
+            30 days of tasks
           </button>
 
           <button
@@ -404,13 +404,13 @@ export function ProjectsTasksView({
             onClick={() => setSection("addon")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded text-xs font-medium border transition-colors cursor-pointer ${
               section === "addon"
-                ? "bg-[#FF1E56] border-[#FF1E56] text-white"
-                : "bg-[#050505] border-[#222222] text-zinc-300 hover:border-zinc-500"
+                ? "bg-sun border-sun text-well"
+                : "bg-well border-line text-zinc-300 hover:border-zinc-500"
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            Addon Projects (PracticePython · {ppList?.exercises.length || 40})
-            <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/30">
+            Extra projects ({ppList?.exercises.length || 40})
+            <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-black/30">
               {solvedAddonCount} solved
             </span>
           </button>
@@ -427,16 +427,16 @@ export function ProjectsTasksView({
       {section === "30days" ? (
         <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
           {/* Left Sidebar: Day 1 .. Day 30 */}
-          <aside className="w-full lg:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-[#222222] bg-[#0b0b0b] overflow-y-auto max-h-56 lg:max-h-none">
-            <div className="px-3 py-2.5 border-b border-[#222222] flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+          <aside className="w-full lg:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-line bg-panel overflow-y-auto max-h-56 lg:max-h-none">
+            <div className="px-3 py-2.5 border-b border-line flex items-center justify-between">
+              <span className="text-[11px]  text-zinc-400">
                 30-Days-Of-Python Repo
               </span>
-              <span className="font-mono text-[10px] text-zinc-500">
+              <span className="font-mono text-[11px] text-zinc-500">
                 30 Days
               </span>
             </div>
-            <div className="divide-y divide-[#181818]">
+            <div className="divide-y divide-line">
               {dayListItems.map((d) => {
                 const isSelected = d.day === selectedDay;
                 const isVideoMapped =
@@ -465,26 +465,26 @@ export function ProjectsTasksView({
                     onClick={() => onSelectDay(d.day)}
                     className={`w-full text-left px-3 py-2.5 transition-colors cursor-pointer ${
                       isSelected
-                        ? "bg-gradient-to-r from-[#FF1E56]/15 to-transparent border-l-2 border-l-[#FF1E56]"
-                        : "hover:bg-[#141414]"
+                        ? "bg-raised border-l-2 border-l-sun"
+                        : "hover:bg-raised"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`font-mono text-xs font-semibold ${
-                          isSelected ? "text-[#FF1E56]" : "text-zinc-200"
+                          isSelected ? "text-sun" : "text-zinc-200"
                         }`}
                       >
                         Day {String(d.day).padStart(2, "0")}
                       </span>
                       <div className="flex items-center gap-1.5">
                         {isVideoMapped && (
-                          <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#FF1E56]/20 text-[#FF1E56] border border-[#FF1E56]/40">
+                          <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-sun/20 text-sun border border-sun/40">
                             Video
                           </span>
                         )}
                         {totalEx > 0 && (
-                          <span className="font-mono text-[10px] text-zinc-500 tabular-nums">
+                          <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
                             {doneEx}/{totalEx}
                           </span>
                         )}
@@ -494,9 +494,9 @@ export function ProjectsTasksView({
                       {d.title}
                     </div>
                     {totalEx > 0 && (
-                      <div className="mt-1.5 h-0.5 w-full bg-[#1a1a1a] rounded-full overflow-hidden">
+                      <div className="mt-1.5 h-0.5 w-full bg-line rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#FF1E56] transition-all duration-300"
+                          className="h-full bg-sun transition-all duration-300"
                           style={{ width: `${dayPct}%` }}
                         />
                       </div>
@@ -508,15 +508,15 @@ export function ProjectsTasksView({
           </aside>
 
           {/* Right Workspace: Selected Day Repo Guide + Exercises + Mini-Project */}
-          <div className="flex-1 min-w-0 min-h-0 flex flex-col xl:flex-row overflow-hidden">
+          <div className="flex-1 min-w-0 min-h-0 flex flex-col xl:flex-row overflow-y-auto xl:overflow-hidden">
             {/* GitHub Repo Lesson & Code Examples */}
-            <div className="flex-1 min-w-0 min-h-0 overflow-y-auto p-5 border-b xl:border-b-0 xl:border-r border-[#222222]">
+            <div className="shrink-0 xl:shrink xl:flex-1 min-w-0 xl:min-h-0 xl:overflow-y-auto p-5 border-b xl:border-b-0 xl:border-r border-line">
               {dayLoading ? (
                 <div className="py-12 text-center font-mono text-xs text-zinc-400">
                   Loading Day {selectedDay} from local 30-Days-Of-Python repo...
                 </div>
               ) : !activeDayDetail?.synced ? (
-                <div className="rounded-lg border border-amber-500/30 bg-[#111111] p-5 space-y-2 max-w-xl">
+                <div className="rounded-lg border border-amber-500/30 bg-raised p-5 space-y-2 max-w-xl">
                   <div className="flex items-center gap-2 text-amber-400 font-mono text-xs">
                     <Terminal className="w-4 h-4" />
                     30-Days-Of-Python Repo Not Synced
@@ -525,23 +525,23 @@ export function ProjectsTasksView({
                     {activeDayDetail?.message ||
                       "Run the content sync script to clone the GitHub repository locally."}
                   </p>
-                  <code className="block bg-[#050505] border border-[#222222] rounded px-3 py-2 text-xs font-mono text-zinc-100">
+                  <code className="block bg-well border border-line rounded px-3 py-2 text-xs font-mono text-zinc-100">
                     npm run sync:content
                   </code>
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#222222]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
                     <div>
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-[#FF1E56]">
+                      <div className="text-[11px]  text-sun">
                         30-Days-Of-Python · Day {activeDayDetail.day}
                       </div>
                       <h2 className="text-lg font-semibold text-white">
                         {activeDayDetail.title}
                       </h2>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 bg-[#111111] border border-[#222222] px-2.5 py-1 rounded">
-                      <BookOpen className="w-3.5 h-3.5 text-[#FF1E56]" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 bg-raised border border-line px-2.5 py-1 rounded">
+                      <BookOpen className="w-3.5 h-3.5 text-sun" />
                       Click &quot;Try in IDE&quot; on any code block
                     </span>
                   </div>
@@ -569,16 +569,16 @@ export function ProjectsTasksView({
                             className.includes("python") ||
                             className.includes("py");
                           return (
-                            <div className="my-3 rounded-md border border-[#222222] bg-[#0a0a0a] overflow-hidden">
-                              <div className="px-3 py-1.5 bg-[#111111] border-b border-[#222222] flex items-center justify-between">
-                                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                            <div className="my-3 rounded-md border border-line bg-panel overflow-hidden">
+                              <div className="px-3 py-1.5 bg-raised border-b border-line flex items-center justify-between">
+                                <span className="text-[11px]  text-zinc-500">
                                   {className?.replace("language-", "") || "code"}
                                 </span>
                                 {isPython && (
                                   <button
                                     type="button"
                                     onClick={() => onSendCodeToIde(rawCode)}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FF1E56]/15 border border-[#FF1E56]/40 hover:bg-[#FF1E56] text-[#FF1E56] hover:text-white font-mono text-[10px] transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sun/15 border border-sun/40 hover:bg-sun text-sun hover:text-well font-mono text-[11px] transition-colors cursor-pointer"
                                   >
                                     <Play className="w-2.5 h-2.5" />
                                     Try in IDE
@@ -603,13 +603,13 @@ export function ProjectsTasksView({
             </div>
 
             {/* Right Column: Day Tasks (Level 1/2/3) + Matching Video Mini-Projects */}
-            <aside className="w-full xl:w-[420px] shrink-0 overflow-y-auto p-4 space-y-4 bg-[#0b0b0b]">
-              <div className="rounded-md border border-[#222222] bg-[#111111] px-3.5 py-2.5 flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+            <aside className="w-full xl:w-[420px] shrink-0 xl:overflow-y-auto p-4 space-y-4 bg-panel">
+              <div className="rounded-md border border-line bg-raised px-3.5 py-2.5 flex items-center justify-between">
+                <span className="text-[11px]  text-zinc-300">
                   Day {selectedDay} Tasks &amp; Exercises
                 </span>
                 {activeDayDetail?.synced && (
-                  <span className="font-mono text-[10px] text-[#FF1E56]">
+                  <span className="font-mono text-[11px] text-sun">
                     {activeDayDetail.exercises.level1.length +
                       activeDayDetail.exercises.level2.length +
                       activeDayDetail.exercises.level3.length}{" "}
@@ -625,13 +625,13 @@ export function ProjectsTasksView({
                   return (
                     <div
                       key={lvlKey}
-                      className="rounded-md border border-[#222222] bg-[#111111] p-3.5 space-y-2.5"
+                      className="rounded-md border border-line bg-raised p-3.5 space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-semibold text-white">
                           Exercises: Level {idx + 1}
                         </span>
-                        <span className="font-mono text-[10px] text-zinc-500">
+                        <span className="font-mono text-[11px] text-zinc-500">
                           {
                             items.filter(
                               (_, i) =>
@@ -654,7 +654,7 @@ export function ProjectsTasksView({
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => onToggle30DaysItem(key)}
-                                  className="mt-0.5 accent-[#FF1E56] cursor-pointer"
+                                  className="mt-0.5 accent-sun cursor-pointer"
                                 />
                                 <span
                                   className={
@@ -676,7 +676,7 @@ export function ProjectsTasksView({
                 activeDayDetail.exercises.level1.length === 0 &&
                 activeDayDetail.exercises.level2.length === 0 &&
                 activeDayDetail.exercises.level3.length === 0 && (
-                  <div className="rounded-md border border-[#222222] bg-[#111111] p-4 text-xs text-zinc-400">
+                  <div className="rounded-md border border-line bg-raised p-4 text-xs text-zinc-400">
                     No separate Level 1/2/3 checklist items were extracted for Day{" "}
                     {selectedDay}. Read the lesson guide on the left and test the code examples in the IDE.
                   </div>
@@ -684,8 +684,8 @@ export function ProjectsTasksView({
 
               {/* Video Chapter Mini-Projects mapped to this Day */}
               {matchingVideoTopics.length > 0 && (
-                <div className="space-y-3 pt-2 border-t border-[#222222]">
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[#FF1E56]">
+                <div className="space-y-3 pt-2 border-t border-line">
+                  <div className="text-[11px]  text-sun">
                     Video Chapter Mini-Projects
                   </div>
                   {matchingVideoTopics.map((topic) => {
@@ -693,11 +693,11 @@ export function ProjectsTasksView({
                     return (
                       <div
                         key={topic.id}
-                        className="rounded-md border border-[#222222] bg-[#111111] p-3.5 space-y-2.5"
+                        className="rounded-md border border-line bg-raised p-3.5 space-y-2.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <div className="font-mono text-[10px] text-zinc-500">
+                            <div className="font-mono text-[11px] text-zinc-500">
                               Video Day {topic.day} · {topic.startLabel}–
                               {topic.endLabel}
                             </div>
@@ -710,10 +710,10 @@ export function ProjectsTasksView({
                             onClick={() =>
                               onToggleMiniProjectCompleted(topic.id)
                             }
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border font-mono text-[10px] cursor-pointer ${
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border font-mono text-[11px] cursor-pointer ${
                               built
-                                ? "bg-emerald-500/15 border-emerald-500/50 text-emerald-300"
-                                : "bg-[#050505] border-[#222222] text-zinc-400 hover:border-[#FF1E56]"
+                                ? "bg-leaf/15 border-leaf/50 text-leaf"
+                                : "bg-well border-line text-zinc-400 hover:border-sun"
                             }`}
                           >
                             {built ? (
@@ -737,7 +737,7 @@ export function ProjectsTasksView({
                           onClick={() =>
                             onSendCodeToIde(topic.miniProject.starterCode)
                           }
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-[#FF1E56] hover:bg-[#ff3568] text-white text-xs font-medium cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-sun hover:bg-sun-soft text-well text-xs font-medium cursor-pointer"
                         >
                           <Rocket className="w-3.5 h-3.5" />
                           Load Mini-Project in IDE Studio
@@ -754,7 +754,7 @@ export function ProjectsTasksView({
         /* SECTION B: Addon Projects (All 40 PracticePython Exercises) */
         <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
           {/* Addon Filter Bar */}
-          <div className="px-4 py-2.5 bg-[#0b0b0b] border-b border-[#222222] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+          <div className="px-4 py-2.5 bg-panel border-b border-line flex flex-wrap items-center justify-between gap-2.5 shrink-0">
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -763,11 +763,11 @@ export function ProjectsTasksView({
                   value={ppSearch}
                   onChange={(e) => setPpSearch(e.target.value)}
                   placeholder="Search 40 PracticePython projects..."
-                  className="bg-[#050505] border border-[#222222] focus:border-[#FF1E56] focus:outline-none rounded pl-8 pr-3 py-1 text-xs text-zinc-100 w-64"
+                  className="bg-well border border-line focus:border-sun focus:outline-none rounded pl-8 pr-3 py-1 text-xs text-zinc-100 w-64"
                 />
               </div>
 
-              <div className="flex items-center gap-1 bg-[#050505] border border-[#222222] rounded p-0.5">
+              <div className="flex items-center gap-1 bg-well border border-line rounded p-0.5">
                 {["all", "1/4", "2/4", "3/4", "4/4"].map((lvl) => (
                   <button
                     key={lvl}
@@ -775,7 +775,7 @@ export function ProjectsTasksView({
                     onClick={() => setPpDifficulty(lvl)}
                     className={`px-2 py-0.5 rounded font-mono text-[11px] cursor-pointer ${
                       ppDifficulty === lvl
-                        ? "bg-[#FF1E56] text-white"
+                        ? "bg-sun text-well"
                         : "text-zinc-400 hover:text-zinc-100"
                     }`}
                   >
@@ -790,8 +790,8 @@ export function ProjectsTasksView({
                   onClick={() => setPpOnlyActiveTopic((v) => !v)}
                   className={`px-2.5 py-1 rounded border font-mono text-[11px] cursor-pointer ${
                     ppOnlyActiveTopic
-                      ? "bg-[#FF1E56]/15 border-[#FF1E56] text-white"
-                      : "bg-[#050505] border-[#222222] text-zinc-400 hover:text-zinc-200"
+                      ? "bg-sun/15 border-sun text-white"
+                      : "bg-well border-line text-zinc-400 hover:text-zinc-200"
                   }`}
                 >
                   Mapped to Active Topic ({activeTopic.practicePythonIds.length})
@@ -806,7 +806,7 @@ export function ProjectsTasksView({
 
           {!ppList?.synced ? (
             <div className="p-6">
-              <div className="rounded-lg border border-amber-500/30 bg-[#111111] p-5 space-y-2 max-w-xl">
+              <div className="rounded-lg border border-amber-500/30 bg-raised p-5 space-y-2 max-w-xl">
                 <div className="flex items-center gap-2 text-amber-400 font-mono text-xs">
                   <Terminal className="w-4 h-4" />
                   PracticePython Addon Projects Not Synced
@@ -815,7 +815,7 @@ export function ProjectsTasksView({
                   {ppList?.message ||
                     "Run the local sync script to download all 40 PracticePython projects."}
                 </p>
-                <code className="block bg-[#050505] border border-[#222222] rounded px-3 py-2 text-xs font-mono text-zinc-100">
+                <code className="block bg-well border border-line rounded px-3 py-2 text-xs font-mono text-zinc-100">
                   npm run sync:content
                 </code>
               </div>
@@ -823,7 +823,7 @@ export function ProjectsTasksView({
           ) : (
             <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
               {/* Project List */}
-              <aside className="w-full lg:w-80 shrink-0 border-b lg:border-b-0 lg:border-r border-[#222222] bg-[#0b0b0b] overflow-y-auto max-h-60 lg:max-h-none divide-y divide-[#181818]">
+              <aside className="w-full lg:w-80 shrink-0 border-b lg:border-b-0 lg:border-r border-line bg-panel overflow-y-auto max-h-60 lg:max-h-none divide-y divide-line">
                 {filteredAddonProjects.map((ex) => {
                   const isSelected = selectedAddonProject?.id === ex.id;
                   const solved = Boolean(solvedPracticeIds[ex.id]);
@@ -835,13 +835,13 @@ export function ProjectsTasksView({
                       onClick={() => setSelectedPpId(ex.id)}
                       className={`w-full text-left px-3.5 py-2.5 flex items-start justify-between gap-2 transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#FF1E56]/12 border-l-2 border-l-[#FF1E56]"
-                          : "hover:bg-[#141414]"
+                          ? "bg-sun/12 border-l-2 border-l-sun"
+                          : "hover:bg-raised"
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[11px] text-[#FF1E56]">
+                          <span className="font-mono text-[11px] text-sun">
                             #{ex.id}
                           </span>
                           <span className="text-xs font-medium text-zinc-100 truncate">
@@ -851,7 +851,7 @@ export function ProjectsTasksView({
                         <div className="flex items-center gap-2 mt-1.5">
                           <DifficultyPips difficulty={ex.difficulty} />
                           {isMapped && (
-                            <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#FF1E56]/15 text-[#FF1E56] border border-[#FF1E56]/40">
+                            <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-sun/15 text-sun border border-sun/40">
                               Active Topic
                             </span>
                           )}
@@ -859,7 +859,7 @@ export function ProjectsTasksView({
                       </div>
 
                       {solved ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-leaf shrink-0 mt-0.5" />
                       ) : (
                         <Circle className="w-4 h-4 text-zinc-700 shrink-0 mt-0.5" />
                       )}
@@ -876,13 +876,13 @@ export function ProjectsTasksView({
                   </div>
                 ) : (
                   <div className="max-w-3xl space-y-5">
-                    <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#222222]">
+                    <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-line">
                       <div>
                         <div className="flex items-center gap-2 mb-1.5">
-                          <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#FF1E56]/15 border border-[#FF1E56]/40 text-[#FF1E56]">
+                          <span className="font-mono text-xs px-2 py-0.5 rounded bg-sun/15 border border-sun/40 text-sun">
                             Addon Project #{selectedAddonProject.id}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-[#111111] border border-[#222222] inline-flex items-center">
+                          <span className="px-2 py-0.5 rounded bg-raised border border-line inline-flex items-center">
                             <DifficultyPips
                               difficulty={selectedAddonProject.difficulty}
                             />
@@ -901,8 +901,8 @@ export function ProjectsTasksView({
                           }
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded border text-xs font-mono cursor-pointer ${
                             solvedPracticeIds[selectedAddonProject.id]
-                              ? "bg-emerald-500/15 border-emerald-500/50 text-emerald-300"
-                              : "bg-[#111111] border-[#222222] text-zinc-200 hover:border-[#FF1E56]"
+                              ? "bg-leaf/15 border-leaf/50 text-leaf"
+                              : "bg-raised border-line text-zinc-200 hover:border-sun"
                           }`}
                         >
                           {solvedPracticeIds[selectedAddonProject.id] ? (
@@ -922,7 +922,7 @@ export function ProjectsTasksView({
                               `# PracticePython #${selectedAddonProject.id}: ${selectedAddonProject.title}\n\n# Write your solution below:\n`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#FF1E56] hover:bg-[#ff3568] text-white text-xs font-medium cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-sun hover:bg-sun-soft text-well text-xs font-medium cursor-pointer"
                         >
                           <Code2 className="w-3.5 h-3.5" />
                           Open in IDE Studio
@@ -930,7 +930,7 @@ export function ProjectsTasksView({
                       </div>
                     </div>
 
-                    <div className="rounded-lg border border-[#222222] bg-[#111111] p-5 pyforge-prose">
+                    <div className="rounded-lg border border-line bg-raised p-5 pyforge-prose">
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         components={practiceMarkdownComponents}
@@ -940,8 +940,8 @@ export function ProjectsTasksView({
                     </div>
 
                     {selectedAddonProject.extrasMarkdown && (
-                      <div className="rounded-lg border border-[#222222] bg-[#111111] p-5 space-y-2">
-                        <div className="font-mono text-xs uppercase tracking-wider text-[#FF1E56]">
+                      <div className="rounded-lg border border-line bg-raised p-5 space-y-2">
+                        <div className="font-mono text-xs  text-sun">
                           Bonus Extras
                         </div>
                         <div className="pyforge-prose">
@@ -956,14 +956,14 @@ export function ProjectsTasksView({
                     )}
 
                     {selectedAddonProject.conceptsMarkdown && (
-                      <div className="rounded-lg border border-[#222222] bg-[#111111] overflow-hidden">
+                      <div className="rounded-lg border border-line bg-raised overflow-hidden">
                         <button
                           type="button"
                           onClick={() => setShowPpConcepts((v) => !v)}
-                          className="w-full px-5 py-3 flex items-center justify-between text-left hover:bg-[#161616] transition-colors cursor-pointer"
+                          className="w-full px-5 py-3 flex items-center justify-between text-left hover:bg-raised transition-colors cursor-pointer"
                         >
-                          <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-200">
-                            <Lightbulb className="w-3.5 h-3.5 text-[#FF1E56]" />
+                          <span className="inline-flex items-center gap-2 font-mono text-xs  text-zinc-200">
+                            <Lightbulb className="w-3.5 h-3.5 text-sun" />
                             Concepts &amp; Discussion Guide (Synced Offline)
                           </span>
                           {showPpConcepts ? (
@@ -973,7 +973,7 @@ export function ProjectsTasksView({
                           )}
                         </button>
                         {showPpConcepts && (
-                          <div className="px-5 pb-5 pt-2 border-t border-[#222222] pyforge-prose">
+                          <div className="px-5 pb-5 pt-2 border-t border-line pyforge-prose">
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm]}
                               components={practiceMarkdownComponents}

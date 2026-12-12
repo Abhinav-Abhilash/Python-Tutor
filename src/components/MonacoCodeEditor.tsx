@@ -16,24 +16,24 @@ const handleBeforeMount: BeforeMount = (monaco) => {
     base: "vs-dark",
     inherit: true,
     rules: [
-      { token: "comment", foreground: "6b7280", fontStyle: "italic" },
-      { token: "keyword", foreground: "ff1e56", fontStyle: "bold" },
-      { token: "string", foreground: "a7f3d0" },
-      { token: "number", foreground: "fbbf24" },
-      { token: "identifier", foreground: "e4e4e7" },
+      { token: "comment", foreground: "7f8db0", fontStyle: "italic" },
+      { token: "keyword", foreground: "6ea8fe", fontStyle: "bold" },
+      { token: "string", foreground: "8fe3b4" },
+      { token: "number", foreground: "ffd43b" },
+      { token: "identifier", foreground: "e8ecf6" },
     ],
     colors: {
-      "editor.background": "#050505",
-      "editor.foreground": "#ededed",
-      "editorCursor.foreground": "#FF1E56",
-      "editor.lineHighlightBackground": "#111111",
-      "editor.lineHighlightBorder": "#1c1c1c",
-      "editorLineNumber.foreground": "#52525b",
-      "editorLineNumber.activeForeground": "#FF1E56",
-      "editor.selectionBackground": "#FF1E5633",
-      "editorGutter.background": "#050505",
-      "editorWidget.background": "#111111",
-      "editorWidget.border": "#222222",
+      "editor.background": "#0c111d",
+      "editor.foreground": "#e8ecf6",
+      "editorCursor.foreground": "#ffd43b",
+      "editor.lineHighlightBackground": "#151d30",
+      "editor.lineHighlightBorder": "#151d30",
+      "editorLineNumber.foreground": "#56648a",
+      "editorLineNumber.activeForeground": "#ffd43b",
+      "editor.selectionBackground": "#6ea8fe40",
+      "editorGutter.background": "#0c111d",
+      "editorWidget.background": "#151d30",
+      "editorWidget.border": "#2a3654",
     },
   });
 };
@@ -70,7 +70,7 @@ export function MonacoCodeEditor({
       beforeMount={handleBeforeMount}
       onMount={handleOnMount}
       loading={
-        <div className="h-full w-full bg-[#050505] flex items-center justify-center font-mono text-xs text-zinc-500">
+        <div className="h-full w-full bg-well flex items-center justify-center font-mono text-xs text-zinc-500">
           Initializing Monaco Python Editor...
         </div>
       }
