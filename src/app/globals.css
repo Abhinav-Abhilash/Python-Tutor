@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --surface: #111111;
+  --border: #222222;
+  --accent: #ff1e56;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -12,15 +15,197 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #262626 #050505;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #242424;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #383838;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #050505;
+  color: #ededed;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Subtle engineering dot-grid for memory visualizer canvas */
+.pyforge-dot-grid {
+  background-color: #050505;
+  background-image: radial-gradient(#1b1b1b 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Markdown prose inside Projects / Tasks & Repo Guides */
+.pyforge-prose {
+  color: #d4d4d8;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.pyforge-prose h1,
+.pyforge-prose h2,
+.pyforge-prose h3,
+.pyforge-prose h4 {
+  color: #fafafa;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.pyforge-prose h1:first-child,
+.pyforge-prose h2:first-child {
+  margin-top: 0;
+}
+
+.pyforge-prose h1 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid #222222;
+  padding-bottom: 0.45rem;
+}
+
+.pyforge-prose h2 {
+  font-size: 1.08rem;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 0.3rem;
+}
+
+.pyforge-prose h3 {
+  font-size: 0.94rem;
+  color: #ff4f7b;
+}
+
+.pyforge-prose p {
+  margin-bottom: 0.8rem;
+}
+
+.pyforge-prose ul,
+.pyforge-prose ol {
+  margin-left: 1.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.pyforge-prose ul {
+  list-style-type: disc;
+}
+
+.pyforge-prose ol {
+  list-style-type: decimal;
+}
+
+.pyforge-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.pyforge-prose strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pyforge-prose hr {
+  border: 0;
+  border-top: 1px solid #222222;
+  margin: 1.25rem 0;
+}
+
+.pyforge-prose img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid #222222;
+  background: #0d0d0d;
+  margin: 0.9rem 0;
+}
+
+.pyforge-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.8rem;
+  border: 1px solid #222222;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pyforge-prose thead {
+  background: #141414;
+}
+
+.pyforge-prose th,
+.pyforge-prose td {
+  border: 1px solid #222222;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+
+.pyforge-prose th {
+  color: #ffffff;
+  font-weight: 600;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.pyforge-prose tbody tr:nth-child(even) {
+  background: #0a0a0a;
+}
+
+.pyforge-prose code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+  background: #161616;
+  border: 1px solid #262626;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  color: #f4f4f5;
+}
+
+.pyforge-prose pre {
+  background: #050505;
+  border: 1px solid #222222;
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+  margin-bottom: 0.85rem;
+}
+
+.pyforge-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.8rem;
+  color: #e4e4e7;
+}
+
+.pyforge-prose a {
+  color: #ff1e56;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pyforge-prose a:hover {
+  color: #ff4f7b;
+}
+
+.pyforge-prose blockquote {
+  border-left: 2px solid #ff1e56;
+  background: #0d0d0d;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0 6px 6px 0;
+  color: #a1a1aa;
+  margin-bottom: 0.9rem;
 }

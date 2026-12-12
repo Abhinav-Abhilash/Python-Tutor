@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local synced content
+content/practice-python.json
+content/30-days/
+content/30-days-index.json
