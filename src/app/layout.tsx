@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PyForge Studio — Local-First Python Learning Studio",
+  title: "Pylearn — Local-First Python Learning Studio",
   description:
     "Synchronized video curriculum, live Pyodide Python IDE, timestamp checkpoints, and step-by-step memory visualizer.",
 };

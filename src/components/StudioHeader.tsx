@@ -38,10 +38,10 @@ export function StudioHeader({
         <button
           type="button"
           onClick={onGoHome}
-          title="Back to PyForge overview"
+          title="Back to Pylearn overview"
           className="shrink-0 text-lg font-bold tracking-tight text-white hover:opacity-90 cursor-pointer"
         >
-          Py<span className="text-sun">Forge</span>
+          Py<span className="text-sun">learn</span>
         </button>
 
         <div className="relative flex items-center min-w-0">

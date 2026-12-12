@@ -53,7 +53,7 @@ export function LandingView({
         {/* Top Wordmark */}
         <header className="flex items-center justify-between">
           <span className="text-lg font-bold tracking-tight text-white">
-            Py<span className="text-sun">Forge</span>
+            Py<span className="text-sun">learn</span>
           </span>
         </header>
 

@@ -57,7 +57,7 @@ print(backup, score, ratio)`,
           stretchGoal:
             "Compute a percentage completion score rounded to 2 decimal places.",
           starterCode: `# Mini-Project: Profile Telemetry Card
-handle = "pyforge_dev"
+handle = "pylearn_dev"
 streak_days = "14"
 hours_logged = 18.75
 pro_mode = True
@@ -220,7 +220,7 @@ print(f"Palindrome? {normalized == reversed_word}")`,
           title: "String & List Slicing Mechanics",
           description:
             "Visualize positive/negative slice bounds and stride [::-1] reversal.",
-          code: `code = "PYFORGE-2026"
+          code: `code = "PYLEARN-2026"
 prefix = code[:7]
 year = code[-4:]
 every_other = code[::2]
@@ -238,7 +238,7 @@ print(prefix, year, every_other, flipped)`,
           ],
           stretchGoal:
             "Mask the middle characters of the username with asterisks.",
-          starterCode: `email = "anna@pyforge.dev"
+          starterCode: `email = "anna@pylearn.dev"
 at_idx = email.find("@")
 username = email[:at_idx]
 domain = email[at_idx + 1:]
@@ -665,7 +665,7 @@ print("CPU pick:", random.choice(choices))`,
         isPlaceholder: true,
         starterCode:
           stub.runMode === "vscode"
-            ? `# ${stub.title} (Run in VS Code)\nimport sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QLabel\n\napp = QApplication(sys.argv)\nwindow = QMainWindow()\nwindow.setWindowTitle("PyForge Desktop Window")\nwindow.setGeometry(200, 200, 480, 320)\nlabel = QLabel("Hello from PyQt5!", window)\nlabel.move(160, 140)\nwindow.show()\nsys.exit(app.exec_())`
+            ? `# ${stub.title} (Run in VS Code)\nimport sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QLabel\n\napp = QApplication(sys.argv)\nwindow = QMainWindow()\nwindow.setWindowTitle("Pylearn Desktop Window")\nwindow.setGeometry(200, 200, 480, 320)\nlabel = QLabel("Hello from PyQt5!", window)\nlabel.move(160, 140)\nwindow.show()\nsys.exit(app.exec_())`
             : `# ${stub.title}\n# Scaffolded Day ${stub.day} workspace\ndef main():\n    print("Ready for ${stub.title}")\n\nif __name__ == "__main__":\n    main()`,
         visualizerPreset: {
           id: `vis-d${stub.day}`,

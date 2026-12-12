@@ -117,7 +117,7 @@ function parseExerciseLinks(html) {
 
 async function fetchExerciseDetail(item) {
   const res = await fetch(item.url, {
-    headers: { "User-Agent": "PyForge-Studio-Sync/1.0" },
+    headers: { "User-Agent": "Pylearn-Sync/1.0" },
   });
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} fetching ${item.url}`);
@@ -209,7 +209,7 @@ async function fetchExerciseDetail(item) {
 async function main() {
   console.log(`[sync-practicepython] Fetching index from ${BASE_URL}...`);
   const indexRes = await fetch(BASE_URL, {
-    headers: { "User-Agent": "PyForge-Studio-Sync/1.0" },
+    headers: { "User-Agent": "Pylearn-Sync/1.0" },
   });
   if (!indexRes.ok) {
     throw new Error(`Failed to fetch ${BASE_URL}: HTTP ${indexRes.status}`);
